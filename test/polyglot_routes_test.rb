@@ -57,7 +57,17 @@ class RecognitionTest < ActionDispatch::IntegrationTest
 
   test "switch_locale_path gives the current page in another locale" do
     get "/es/productos/7?tab=info"
-    assert_equal "show:es:/es/productos/7:/products/7?tab=info", response.body
+    assert_equal "show:es:/es/productos/7:/products/7?tab=info:/es/productos/7?tab=info", response.body
+  end
+
+  test "switch_locale_path on a route without a name falls back to url_for" do
+    get "/es/unnamed"
+    assert_equal "unnamed:/unnamed", response.body
+  end
+
+  test "switch_locale_path leaves the default locale for another locale" do
+    get "/products/7?tab=info"
+    assert_equal "show:en:/products/7:/products/7?tab=info:/es/productos/7?tab=info", response.body
   end
 end
 

@@ -29,6 +29,7 @@ TestApp.routes.draw do
       resources :reviews, only: :index
     end
     get "contact", to: "pages#contact" # no translation for "contact"
+    get "unnamed", to: "pages#unnamed", as: nil
   end
 
   localized(locales: %w[es]) do
@@ -49,6 +50,7 @@ class PagesController < ActionController::Base
   alias contact show_locale
   alias health show_locale
   alias offers show_locale
+  def unnamed = render(plain: "unnamed:#{switch_locale_path(:en)}")
 end
 
 class ApiController < ActionController::API
@@ -57,7 +59,7 @@ end
 
 class ProductsController < ActionController::Base
   def index = render(plain: "index:#{I18n.locale}:#{products_path}")
-  def show = render(plain: "show:#{I18n.locale}:#{product_path(params[:id])}:#{switch_locale_path(:en)}")
+  def show = render(plain: "show:#{I18n.locale}:#{product_path(params[:id])}:#{switch_locale_path(:en)}:#{switch_locale_path(:es)}")
   def new = render(plain: "new:#{I18n.locale}")
   def edit = render(plain: "edit:#{I18n.locale}")
 end
